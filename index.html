@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Конкурс социальных и культурных проектов — ПАО «ЛУКОЙЛ»</title>
+<meta name="description" content="Конкурс социальных и культурных проектов ПАО «ЛУКОЙЛ»: требования, регионы, проекты и новости.">
+<style>
+/* Палитра: черный #000 подтвержден (theme-color сайта). Красный взят по скриншоту, уточнить по CSS оригинала. */
+:root{
+  --black:#000;
+  --red:#d62a33;
+  --text:#1a1a1a;
+  --muted:#4d4d4d;
+  --line:#dcdcdc;
+  --bg-soft:#f5f5f5;
+  --fs:16px;
+  --radius:2px;
+  --font:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html.fs-lg{--fs:18px}
+html.fs-xl{--fs:20px}
+*{box-sizing:border-box;border-radius:var(--radius)}
+body{margin:0;font-family:var(--font);font-size:var(--fs);line-height:1.5;color:var(--text);background:#fff}
+a{color:var(--text)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #0a5fd6;outline-offset:2px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+
+/* служебная полоса */
+.topbar{background:var(--red);color:#fff;font-size:14px}
+.topbar .wrap{display:flex;gap:18px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:6px 16px}
+.topbar a{color:#fff;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.topbar button{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;padding:2px 8px;cursor:pointer;font:inherit}
+.topbar .sp{margin-right:auto}
+
+/* шапка */
+.header{background:var(--black);color:#fff;position:sticky;top:0;z-index:50}
+.header .wrap{display:flex;align-items:center;gap:24px;padding:12px 16px;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:.06em}
+.logo small{display:block;font-size:11px;font-weight:400;letter-spacing:.02em;opacity:.8}
+.nav{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0 0 0 auto;padding:0}
+.nav a{display:block;color:#fff;text-decoration:none;padding:8px 10px;text-transform:uppercase;font-size:15px}
+.nav a:hover,.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
+.nav-toggle{display:none;background:none;border:1px solid #fff;color:#fff;min-height:44px;min-width:44px;cursor:pointer;font:inherit}
+.slogan{color:#fff;font-style:italic;font-size:14px;opacity:.9}
+
+/* крошки и заголовки */
+.crumbs{font-size:14px;color:var(--muted);padding:14px 0 0}
+.crumbs a{color:var(--muted)}
+h1{font-size:2rem;line-height:1.2;margin:10px 0 8px;color:var(--black)}
+.lead{font-size:1.125rem;color:var(--muted);max-width:70ch;margin:0 0 20px}
+h2{font-size:1.4rem;margin:36px 0 14px;color:var(--black)}
+.btn{display:inline-block;padding:10px 18px;background:var(--red);color:#fff;text-decoration:none;border:0;cursor:pointer;font:inherit}
+.btn:hover{filter:brightness(.92)}
+
+/* хиро */
+.hero{position:relative;margin:24px 0;background:var(--black);color:#fff;min-height:300px;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .box{position:relative;padding:24px;max-width:720px}
+.hero h3{display:inline-block;background:var(--red);margin:0 0 8px;padding:6px 12px;font-size:1.75rem}
+.hero p{margin:0;font-style:italic;background:var(--red);display:inline-block;padding:4px 10px}
+.hero a{color:#fff}
+
+/* компоненты */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{border:1px solid var(--line);display:flex;flex-direction:column;background:#fff;height:100%}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:1.05rem;color:var(--black)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .more{margin-top:auto;color:var(--red);font-weight:600}
+.keyrow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.keyrow a{text-decoration:none;position:relative;display:block;overflow:hidden;aspect-ratio:1/1;border-radius:50%}
+.keyrow img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.keyrow span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;padding:20px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.box-list{border:1px solid var(--line);padding:16px}
+.box-list h3{margin:0 0 10px;color:var(--red);font-size:1.05rem;text-transform:uppercase}
+.box-list ul{list-style:none;margin:0;padding:0}
+.box-list li{padding:8px 0;border-top:1px solid var(--line)}
+.box-list li:first-child{border-top:0}
+.date{color:var(--muted);font-size:14px;display:block}
+.tip{background:var(--bg-soft);border-left:3px solid var(--red);padding:10px 14px;margin:14px 0}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:20px 0}
+.figure .num{font-size:2.2rem;font-weight:700;color:var(--red)}
+.figure .unit{font-size:14px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* контент-колонка страницы */
+.page{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:40px;padding-bottom:40px}
+.toc{position:sticky;top:90px;align-self:start;font-size:14px;border-left:1px solid var(--line);padding-left:14px}
+.toc ul{list-style:none;padding:0;margin:8px 0 0}
+.toc li{margin:6px 0}
+.toc a{text-decoration:none}
+
+/* подвал */
+.footer{background:var(--black);color:#fff;padding:32px 0 96px;margin-top:40px;font-size:14px}
+.footer a{color:#fff}
+.footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.footer h4{margin:0 0 8px;font-size:15px;text-transform:uppercase}
+.footer ul{list-style:none;padding:0;margin:0}
+.footer li{margin:6px 0}
+.footer .slogan{font-size:20px}
+
+/* cookies */
+.cookie{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(0,0,0,.08);padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:60}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;flex:1;font-size:14px;min-width:240px}
+
+/* адаптив */
+@media (max-width:1024px){.page{grid-template-columns:1fr}.toc{position:static}.keyrow{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{display:none;width:100%;flex-direction:column;margin:0;border-top:1px solid #222;padding-top:6px}
+  .nav.open{display:flex}
+  .nav a{min-height:44px;display:flex;align-items:center;padding:8px 6px}
+  .slogan{display:none}
+  .header .wrap{justify-content:space-between}
+  h1{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== шапка по скриншоту ===== */
+.topbar{background:#b11f27;color:#fff;font-size:14px}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:16px;height:38px;max-width:1200px;margin:0 auto;padding:0 16px;flex-wrap:nowrap}
+.tb a{color:#fff;text-decoration:none;white-space:nowrap}
+.tb a:hover{text-decoration:underline}
+.tb-left,.tb-right{display:flex;align-items:center;gap:18px}
+.tb .soc{font-size:13px;opacity:.95}
+.tb-search{display:flex;align-items:center;background:#fff;height:26px;width:190px;margin:0}
+.tb-search input{border:0;padding:2px 8px;font:13px var(--font);width:100%;min-width:0;background:#fff;color:#222;height:26px}
+.tb-search button{border:0;background:#fff;color:#b11f27;cursor:pointer;padding:0 8px;height:26px;font-size:14px}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:4px 6px;opacity:.65}
+.lang button[aria-pressed="true"]{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.strip{height:8px;background:#1d1d1d}
+.header{background:#000;color:#fff;position:sticky;top:0;z-index:50}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:10px 16px;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:24px;letter-spacing:.04em;display:flex;align-items:flex-end;gap:6px;line-height:1}
+.logo img{height:46px;width:auto;max-width:none}
+.hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:1;min-width:0}
+.fs{display:flex;gap:10px;font-size:13px}
+.fs button{background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:0}
+.fs button:first-child{color:#e0343c}
+.nav{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end;list-style:none;margin:0;padding:0}
+.nav a{display:block;color:#fff;text-decoration:none;text-transform:uppercase;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-size:19px;letter-spacing:.01em;padding:2px 0}
+.nav a:hover{color:#e0343c}
+.nav a[aria-current="page"]{color:#e0343c;text-decoration:none}
+.nav-toggle{display:none}
+.lang-note{background:var(--bg-soft);border-left:3px solid var(--red);padding:10px 14px;margin:14px 0 0}
+.lang-note a{color:var(--text)}
+@media (max-width:1100px){.tb-link{display:none}}
+@media (max-width:768px){
+  .tb-left .soc{display:none}
+  .tb-search{width:130px}
+  .nav-toggle{display:inline-block;background:none;border:1px solid #fff;color:#fff;min-height:40px;min-width:44px;cursor:pointer;font:inherit;padding:0 10px}
+  .hd-right{flex-direction:row;align-items:center}
+  .fs{display:none}
+  .nav{display:none;position:fixed;inset:0;background:#000;flex-direction:column;align-items:flex-start;padding:72px 16px 16px;overflow:auto;z-index:70;gap:0}
+  .nav.open{display:flex}
+  .nav a{min-height:48px;display:flex;align-items:center;font-size:22px;width:100%;border-bottom:1px solid #222}
+  .slogan{display:none}
+}
+
+/* ===== FAQ-аккордеон ===== */
+.faq{border-top:1px solid var(--line);margin:8px 0 24px}
+.faq details{border-bottom:1px solid var(--line);padding:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:12px 0;cursor:pointer;font-weight:600;color:var(--black);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;line-height:1;flex:0 0 auto;color:var(--red)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:2px solid #0a5fd6;outline-offset:2px}
+.faq .answer{padding:0 0 16px;color:var(--text)}
+.faq .answer p{margin:0 0 .6em}
+
+/* ===== адаптив и мелкие правки ===== */
+[id]{scroll-margin-top:96px}
+.nom-grid{grid-template-columns:repeat(3,1fr);margin:16px 0 24px}
+.regions{columns:2;column-gap:32px;margin:0;padding-left:20px}
+.regions li{break-inside:avoid;margin:0 0 6px}
+.phone-box{display:flex;gap:18px;align-items:center;background:var(--bg-soft);padding:16px;margin:0}
+.phone-box p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.phone-box img{width:120px;height:120px;flex:0 0 auto;background:#fff}
+@media (max-width:768px){
+  .tb{height:auto;padding:8px 12px;flex-wrap:wrap;gap:8px}
+  .tb-left{gap:12px}
+  .tb-right{flex-wrap:wrap;gap:10px;justify-content:flex-end}
+  .tb-search{width:150px}
+  .hero{min-height:240px}
+  .hero h3{font-size:1.25rem}
+  .hero p{font-size:15px}
+  .keyrow span{font-size:13px;padding:12px}
+  .phone-box{flex-direction:column;text-align:center}
+}
+@media (max-width:600px){
+  .nom-grid{grid-template-columns:1fr}
+  .regions{columns:1}
+  .keyrow{grid-template-columns:1fr 1fr;gap:10px}
+  .figures{grid-template-columns:1fr 1fr}
+  h2{font-size:1.25rem;margin-top:28px}
+  .wrap{padding:0 14px}
+}
+@media (max-width:380px){
+  .keyrow span{font-size:12px}
+  .figure .num{font-size:1.8rem}
+}
+
+/* ===== тонкие детали оформления ===== */
+h1{position:relative;padding-top:18px}
+h1::before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;background:var(--red)}
+h2{position:relative;padding-left:14px}
+h2::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:3px;background:var(--red)}
+.card{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.card:hover{border-color:#bdbdbd;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.card h3 a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s ease}
+.card:hover h3 a{border-bottom-color:currentColor}
+.keyrow a{transition:transform .25s ease}
+.keyrow a:hover{transform:scale(1.03)}
+.keyrow img{transition:filter .25s ease}
+.keyrow a:hover img{filter:brightness(.42)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav a:hover{color:#fff}
+.nav a[aria-current="page"]{color:#e0343c}
+.btn{transition:filter .2s ease,transform .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.faq summary{transition:color .2s ease}
+.faq summary:hover{color:var(--red)}
+.faq details{transition:background-color .2s ease}
+.faq details[open]{background:var(--bg-soft)}
+.faq details[open] summary{padding-left:12px;padding-right:12px}
+.faq .answer{padding-left:12px;padding-right:12px}
+.figure{border-left:2px solid var(--line);padding-left:14px}
+.figure .num{letter-spacing:-.01em}
+.credit{margin:10px 0 0;font-size:12px;opacity:.6;letter-spacing:.02em}
+.footer .credit{color:#fff}
+
+/* ===== современные штрихи (без градиентов и ярких эффектов) ===== */
+h1,h2{text-wrap:balance}
+p,li{text-wrap:pretty}
+.figure .num,.num{font-variant-numeric:tabular-nums}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:transparent;z-index:80;pointer-events:none}
+.progress span{display:block;height:100%;width:0;background:var(--red);transition:width .1s linear}
+.header{transition:box-shadow .2s ease}
+.header .hd{transition:padding .2s ease}
+.header .logo img{transition:height .2s ease}
+.header.scrolled{box-shadow:0 1px 0 #1f1f1f}
+.header.scrolled .hd{padding-top:6px;padding-bottom:6px}
+.header.scrolled .logo img{height:36px}
+.header.scrolled .slogan{display:none}
+.to-top{position:fixed;right:16px;bottom:92px;width:44px;height:44px;border:1px solid var(--black);background:#fff;color:var(--black);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:55}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--black);color:#fff}
+.to-top svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .card.reveal.in:hover{transform:translateY(-2px)}
+html.js .keyrow a.reveal.in:hover{transform:scale(1.03)}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none}
+  .to-top{transition:none}
+}
+
+@media (max-width:600px){.cookie{padding:10px 12px;gap:8px}.cookie p{font-size:13px;min-width:0}.cookie .btn{width:100%;text-align:center;padding:10px 12px}}
+
+/* ===== чередование фонов ===== */
+.panel{padding:24px 20px;margin:24px 0}
+.panel-dark{background:#000;color:#fff}
+.panel-dark .figure{border-left-color:#3a3a3a}
+.panel-dark .figure .num{color:var(--red)}
+.panel-dark .figure .unit{color:#cfcfcf}
+.panel-soft{background:var(--bg-soft);padding:24px 20px;margin:24px 0}
+
+/* ===== общая полировка (правки после проверки) ===== */
+.panel-dark{padding:28px 28px 20px}
+.panel-dark .figures{gap:24px}
+.panel-dark .figure{border-left:none;border-top:1px solid #333;padding:14px 0 0}
+.panel-dark .figure .num{font-size:2.4rem;line-height:1.1}
+.panel-dark .figure .unit{font-size:14px;margin-top:6px}
+.toc{border-left:none;padding-left:0;border-top:2px solid var(--black);padding-top:12px}
+.toc strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{color:var(--muted);text-decoration:none;display:block;padding:4px 0;transition:color .2s ease}
+.toc a:hover{color:var(--red)}
+.toc li{margin:0}
+.cookie{padding:10px 16px;gap:12px;box-shadow:none;border-top:1px solid #e5e5e5}
+.cookie p{font-size:13px;line-height:1.4}
+.cookie .btn{padding:8px 16px;font-size:14px;white-space:nowrap}
+@media (max-width:600px){.cookie .btn{width:100%;text-align:center;padding:10px 12px}.panel-dark{padding:22px 16px 14px}}
+
+/* ===== блок с цифрами: без чёрного фона ===== */
+.panel-dark{background:none;color:var(--text);padding:8px 0 0;margin:24px 0}
+.panel-dark .figure{border-top:1px solid var(--line)}
+.panel-dark .figure .unit{color:var(--muted)}
+
+/* ===== размер шрифта: виден на телефоне, масштабирует весь сайт ===== */
+html.fs-lg{--fs:18px;font-size:112.5%}
+html.fs-xl{--fs:20px;font-size:125%}
+@media (max-width:768px){
+  .fs{display:flex;gap:8px;font-size:12px}
+  .fs button{font-size:13px;min-height:40px;min-width:32px}
+}
+
+/* ===== фон страницы: тёплый светло-серый с тонкой точечной сеткой ===== */
+body{background-color:#f6f5f2;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221%22 fill=%22%23000%22 fill-opacity=%220.07%22/%3E%3C/svg%3E");background-size:24px 24px}
+.panel-soft{background:#fff}
+.lang-note{background:#fff}
+
+/* ===== живость: приближение фото в карточках, плавный счёт цифр ===== */
+.card{overflow:hidden}
+.card img{transition:transform .4s ease}
+.card:hover img{transform:scale(1.04)}
+.figure .num{transition:color .2s ease}
+
+/* ===== иконки номинаций: компактные ===== */
+.card .nom-icon{width:64px;height:64px;max-width:none;aspect-ratio:auto;object-fit:contain;margin:8px auto 4px}
+.nom-grid .card{padding:0}
+.nom-grid .card .body{padding:14px 12px 16px}
+
+/* ===== номинации у проектов, подсветка активного размера шрифта ===== */
+.nom-tag{margin:0;font-size:13px;color:var(--red);font-weight:600}
+.fs button:first-child{color:#fff}
+.fs button{opacity:.75}
+.fs button.on{color:#e0343c;opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.regions li{list-style:disc}
+
+@media (max-width:768px){.nav-toggle{position:relative;z-index:80}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<div class="topbar"><div class="tb">
+  <div class="tb-left">
+    <a href="https://www.lukoil.com/" data-i18n="global">Глобальный бизнес</a>
+    <a class="soc" href="https://max.ru/lukoilofficial" aria-label="Max, открывается на другом сайте">Max</a>
+    <a class="soc" href="https://t.me/lukoilofficial" aria-label="Telegram, открывается на другом сайте">Telegram</a>
+    <a class="soc" href="http://vk.com/lukoil" aria-label="ВКонтакте, открывается на другом сайте">VK</a>
+  </div>
+  <div class="tb-right">
+    <a class="tb-link" href="https://auto.lukoil.ru/ru/ProductsAndServices/PetrolStations" data-i18n="azs">Сеть АЗС</a>
+    <a class="tb-link" href="https://lukoil.ru/Company/Tendersandauctions/Tenders" data-i18n="tenders">Тендеры</a>
+    <a class="tb-link" href="https://lukoil.ru/Company/Career/Vacancies" data-i18n="vacancies">Вакансии</a>
+    <a class="tb-link" href="https://lukoil.ru/Company/contacts" data-i18n="contacts">Контакты</a>
+    <form class="tb-search" method="get" action="https://lukoil.ru/Search" role="search">
+      <input type="text" name="q" placeholder="Поиск" data-i18n-ph="search" aria-label="Поиск по сайту">
+      <button type="submit" aria-label="Искать">&#8594;</button>
+    </form>
+    <span class="lang" role="group" aria-label="Язык сайта">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </div>
+</div></div>
+<div class="strip"></div>
+
+<header class="header"><div class="hd">
+  <a class="logo" href="index.html"><img src="images/logo-lukoil-35.png" alt="ЛУКОЙЛ, 35 лет" height="46"></a>
+  <div class="hd-right">
+    <span class="fs" aria-label="Размер шрифта">
+      <button type="button" data-fs="" aria-label="Обычный размер">A</button><button type="button" data-fs="fs-lg" aria-label="Крупнее">A+</button><button type="button" data-fs="fs-xl" aria-label="Ещё крупнее">A++</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu">Меню</button>
+    <ul class="nav" id="nav">
+      <li><a href="https://lukoil.ru/Company" data-i18n="company">Компания</a></li>
+      <li><a href="https://lukoil.ru/Business" data-i18n="business">Бизнес</a></li>
+      <li><a href="https://lukoil.ru/InvestorAndShareholderCenter" data-i18n="investors">Инвесторы</a></li>
+      <li><a href="https://lukoil.ru/PressCenter/Pressreleases" data-i18n="press">Пресс-центр</a></li>
+      <li><a href="https://lukoil.ru/Products" data-i18n="products">Продукция</a></li>
+      <li><a href="index.html#/sustainability" data-route="sustainability" data-i18n="sustain">Устойчивое развитие</a></li>
+    </ul>
+  </div>
+</div></header>
+
+<main id="main" class="wrap">
+<p class="lang-note" hidden>The page text is currently available in Russian only. For the English version of the site, see <a href="https://www.lukoil.com/">lukoil.com</a>.</p>
+<!-- ===== СТРАНИЦА КОНКУРСА (текст дословно с lukoil.ru) ===== -->
+<section data-view="competition" >
+  <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / <a href="https://lukoil.ru/Sustainability">Устойчивое развитие</a> / <a href="https://lukoil.ru/Sustainability/Society">Общество</a> / <span>Конкурс социальных и культурных проектов</span></nav>
+  <h1>Конкурс социальных и культурных проектов</h1>
+  <img src="images/competition-hero.png" alt="Участники детского коллектива танцуют на сцене" style="width:100%;max-width:100%;margin:12px 0 16px;aspect-ratio:auto">
+  <p class="lead">Ваша идея — наша поддержка</p>
+  <p><a class="btn" href="#regions">Принять участие</a></p>
+
+  <div class="page">
+    <div>
+      <p><strong>Конкурс социальных и культурных проектов ПАО «ЛУКОЙЛ»</strong> реализуется Компанией в регионах присутствия с 2002 года. Основная цель Конкурса — поддержка проектов и инициатив местных сообществ в решении актуальных проблем территорий, создание условий для увеличения числа активных граждан и организаций, способных реализовать яркие социальные идеи в своем регионе.</p>
+      <p>Организаторами Конкурса в регионах выступают организации Группы «ЛУКОЙЛ» и Благотворительный фонд «ЛУКОЙЛ».</p>
+      <h2 id="regions">Принять участие</h2>
+      <p>Конкурс проводится в регионах деятельности ПАО «ЛУКОЙЛ». Чтобы принять участие, ознакомиться с условиями подачи заявки и связаться с организаторами, выберите интересующий регион и перейдите по ссылке.</p>
+            <ul class="regions">
+        <li>Астраханская область</li>
+        <li>Владимирская область</li>
+        <li>Волгоградская область</li>
+        <li>Калининградская область</li>
+        <li>Ненецкий автономный округ</li>
+        <li>Нижегородская область</li>
+        <li>Пермский край</li>
+        <li>Республика Башкортостан (Татышлинский район)</li>
+        <li>Республика Калмыкия</li>
+        <li>Республика Коми</li>
+        <li>Республика Марий Эл</li>
+        <li>Республика Мордовия</li>
+        <li>Республика Чувашия</li>
+        <li>Самарская область (с 2015 года)</li>
+        <li>Ставропольский край</li>
+        <li>Тюменская область</li>
+        <li>Ханты-Мансийский автономный округ</li>
+        <li>Ямало-Ненецкий автономный округ</li>
+        <li>Ярославская область</li>
+      </ul>
+      <p><a class="btn" href="https://nvn.lukoil.ru/ru/Responsibility/SocialProject/Participation" target="_blank" rel="noopener">Условия участия и контакты организаторов</a></p>
+
+      <p>На Конкурсе рассматриваются заявки по трем основным номинациям: «Экология», «Духовность и культура» и «Спорт».</p>
+      <div class="grid nom-grid">
+        <div class="card" style="align-items:center;text-align:center"><div class="body" style="align-items:center"><img class="nom-icon" src="images/nomination-ecology.svg" alt=""><h3>Экология</h3></div></div>
+        <div class="card" style="align-items:center;text-align:center"><div class="body" style="align-items:center"><img class="nom-icon" src="images/nomination-culture.svg" alt=""><h3>Духовность и культура</h3></div></div>
+        <div class="card" style="align-items:center;text-align:center"><div class="body" style="align-items:center"><img class="nom-icon" src="images/nomination-sport.svg" alt=""><h3>Спорт</h3></div></div>
+      </div>
+      <p>Конкурс социальных и культурных проектов ПАО «ЛУКОЙЛ» признан победителем первой Национальной программы «Лучшие социальные проекты России» в категории «Социально направленные конкурсы» и вошёл в одноименный каталог проектов, а также стал лауреатом Федеральной программы «Развитие регионов. Лучшее для России».</p>
+      <p>С подробной информацией о дате начала Конкурса и условиях участия можно ознакомится на региональных страницах в разделе «Принять участие».</p>
+      <p><strong>Дерзайте, предлагайте, участвуйте в Конкурсе!</strong></p>
+
+      <div class="panel panel-dark">
+        <div class="figures">
+        <div class="figure"><div class="num" data-count="2002">2002</div><div class="unit">год старта</div></div>
+        <div class="figure"><div class="num" data-count="26">26</div><div class="unit">регионов</div></div>
+        <div class="figure"><div class="num" data-count="46 000+">46 000+</div><div class="unit">рассмотренных проектов</div></div>
+        <div class="figure"><div class="num" data-count="10 000+">10 000+</div><div class="unit">реализованных проектов</div></div>
+      </div>
+      </div>
+
+      <h2 id="requirements">Требования к проектам</h2>
+      <p>Подаваемый на рассмотрение проект должен удовлетворять сразу нескольким требованиям как по содержанию, так и по финансированию:</p>
+      <details open><summary>Список требований (8 пунктов)</summary>
+        <ol>
+          <li>соответствие заявленным номинациям Конкурса;</li>
+          <li>соответствие целям благотворительной деятельности, указанным в ст.2 Федерального закона No 135-ФЗ от 11 августа 1995г. «О благотворительной деятельности и благотворительных организациях»;</li>
+          <li>инновационный характер проекта;</li>
+          <li>актуальность идеи проекта для региона;</li>
+          <li>реалистичность проекта, его сроков выполнения;</li>
+          <li>наличие софинансирования (подтверждающий документ от организации);</li>
+          <li>актуальность решаемой социальной проблемы и значимость проекта в социальном и культурном развитии территорий;</li>
+          <li><strong>вклад собственных или привлеченных средств организации-заявителя в размере не менее 30% от запрашиваемой суммы — обязательное условие.</strong></li>
+        </ol>
+      </details>
+      <p>От одного участника могут быть представлены заявки по нескольким номинациям, но не более одной в каждой номинации.</p>
+
+      <h2 id="budget">Учтите при формировании бюджета</h2>
+      <p class="tip"><strong>Внимание!</strong> В рамках Конкурса не финансируются следующие типы проектов и виды затрат:</p>
+      <ul>
+        <li>текущие расходы организации: заработная плата сотрудников (в том числе – оплата труда привлеченных специалистов), аренда офиса, а также расходы по уже осуществленному или текущему проекту;</li>
+        <li>коммерческие проекты;</li>
+        <li>академические исследования;</li>
+        <li>прямая гуманитарная помощь;</li>
+        <li>проведение журналистских расследований;</li>
+        <li>профессиональная политическая деятельность;</li>
+        <li>проведение митингов, демонстраций и пикетов;</li>
+        <li>издание рукописей в типографии (без иной деятельности);</li>
+        <li>производство компакт-дисков (без иной деятельности);</li>
+        <li>закупка оборудования, не требуемого для реализации проекта;</li>
+        <li>оборудование офисов и закупка офисной мебели.</li>
+      </ul>
+      <p>Учтите это при формировании описания и бюджета проекта.</p>
+
+      <h2 id="history">Информация о проведённых конкурсах</h2>
+      <p>Конкурс социальных и культурных проектов ПАО «ЛУКОЙЛ» стартовал в 2002 году в Пермском крае. География конкурса неуклонно расширялась – с момента основания конкурс проведён в 26 российских регионах: Нижегородская область, Республика Татарстан, Республика Коми, НАО, Калининградская область, Ставропольский край, Пермский край, Республика Башкортостан, Республика Удмуртия, Астраханская область, Республика Калмыкия, Самарская область, Волгоградская область, ХМАО-Югра, ЯНАО, Тюменская, Ярославская, Вологодская, Липецкая, Калужская, Тамбовская, Тульская и Владимирская области, Республики Мордовия, Марий Эл, Чувашия.</p>
+      <p>Всего за время существования Конкурса социальных и культурных проектов ПАО «ЛУКОЙЛ» (с 2002 года) рассмотрено более 46 000 проектов, из них стали лауреатами и были реализованы более 10 000 проектов.</p>
+
+      <h2 id="projects">Проекты</h2>
+      <div class="grid">
+        <div class="card"><img src="images/photo-profession-house.png" alt="Проект «Твоя профессия — твой выбор!»"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects?wid=widDoiGYKvz2ETGviL5Y3Do4Q">«Твоя профессия — твой выбор!»</a></h3><p class="nom-tag">Номинация: Духовность и культура</p></div></div>
+        <div class="card"><img src="images/photo-orchestra.png" alt="Проект «Эстрадно-джазовый оркестр «Радуга»»"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects?wid=widnlDeOsgTVkW64X7bsbcu0g">«Эстрадно-джазовый оркестр «Радуга»»</a></h3><p class="nom-tag">Номинация: Духовность и культура</p></div></div>
+        <div class="card"><img src="images/photo-boat.png" alt="Проект «Морским судам быть!»"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects?wid=widUq0YZwtz9UDrZMy0aCGg1g">«Морским судам быть!»</a></h3><p class="nom-tag">Номинация: Духовность и культура</p></div></div>
+        <div class="card"><img src="https://lukoil.ru/FileSystem/4/1919.JPG" alt="Проект «Казачий курень»"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects?wid=widxqQlHrxq60bQ4KtI4jIk4w">«Казачий курень»</a></h3><p class="nom-tag">Номинация: Духовность и культура</p></div></div>
+        <div class="card"><img src="images/photo-playground.png" alt="Проект «Развитие массовых видов спорта. Поддержка и реабилитация людей с ограниченными возможностями»"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects?wid=widvUJOHrlF-kq3hzwEqN4UfQ">«Развитие массовых видов спорта. Поддержка и реабилитация людей с ограниченными возможностями»</a></h3><p class="nom-tag">Номинация: Спорт</p></div></div>
+        <div class="card"><img src="images/photo-folk-dance.png" alt="Проект «Народная культура — вечный родник»"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects?wid=widJd6TW3RYZ0Durak0DwpE0g">«Народная культура — вечный родник»</a></h3><p class="nom-tag">Номинация: Духовность и культура</p></div></div>
+      </div>
+      <p><a href="https://lukoil.ru/Sustainability/Society/SocialProjectsCompetition/Projects">Все проекты</a></p>
+
+      <h2 id="news">Новости по конкурсу</h2>
+      <div class="grid">
+        <div class="card"><img src="images/photo-eco-best-award.png" alt="Диплом и приз Eco Best Award 2023"><div class="body"><span class="date">23.06.2023</span><h3><a href="https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/lukoil-nagrazhden-za-vklad-v-ustoichivoe-razvitie">ЛУКОЙЛ НАГРАЖДЕН ЗА ВКЛАД В УСТОЙЧИВОЕ РАЗВИТИЕ РОССИИ</a></h3><p>Проект «30 лет устойчивого развития Группы «ЛУКОЙЛ» победил в Премии ECO BEST AWARDS.</p></div></div>
+        <div class="card"><img src="images/photo-kalmykia-agreement.png" alt="Подписание соглашения ЛУКОЙЛа с Республикой Калмыкия"><div class="body"><span class="date">29.04.2020</span><h3><a href="https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/lukoil-i-respublika-kalmykiia-opredelili">ЛУКОЙЛ И РЕСПУБЛИКА КАЛМЫКИЯ ОПРЕДЕЛИЛИ НАПРАВЛЕНИЯ СОТРУДНИЧЕСТВА НА 2020 ГОД</a></h3><p>Подписанное между Компанией и Правительством региона Соглашение предполагает финансирование ряда социальных и культурных проектов на территории Республики.</p></div></div>
+        <div class="card"><img src="images/photo-volgograd-signing.png" alt="Подписание соглашения ЛУКОЙЛа с Волгоградской областью"><div class="body"><span class="date">25.10.2018</span><h3><a href="https://lukoil.ru/PressCenter/Pressreleases/Pressrelease/lukoil-i-volgogradskaia-oblast-opredelili">ЛУКОЙЛ И ВОЛГОГРАДСКАЯ ОБЛАСТЬ ОПРЕДЕЛИЛИ НАПРАВЛЕНИЯ СОТРУДНИЧЕСТВА</a></h3><p>ЛУКОЙЛ и Волгоградская область определили направления дальнейшего социально-экономического сотрудничества и подписали Протокол к Соглашению между Компанией и регионом.</p></div></div>
+      </div>
+      <p><a href="https://lukoil.ru/PressCenter/Pressreleases?tags=4yneZ_Xjkk2Fe3PRlrtMkA,1;">Просмотреть все</a></p>
+
+      <h2 id="awards">Награды</h2>
+      <img src="images/photo-awards.png" alt="Участники вручения дипломов и наград" style="width:100%;max-width:100%;aspect-ratio:auto;margin:8px 0 16px">
+
+      <h2 id="faq">Часто задаваемые вопросы</h2>
+      <p>Ответы на популярные вопросы собраны на отдельной странице сайта ЛУКОЙЛ.</p>
+      <p><a class="btn" href="https://lukoil.ru/FAQ" target="_blank" rel="noopener">Перейти к вопросам и ответам</a></p>
+
+      <h2 id="docs">Скачать</h2>
+      <ul><li><a href="https://lukoil.ru/FileSystem/9/638071.pdf?dl=1" target="_blank" rel="noopener">Буклет «Благотворительный фонд ЛУКОЙЛ» 25 лет</a> (PDF, 16 МБ)</li></ul>
+
+      <h2>Интересно</h2>
+      <div class="grid">
+        <div class="card"><img src="images/photo-northern-peoples.png" alt="Коренные малочисленные народы Севера"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/IndigenousminoritiesoftheNorth">Коренные малочисленные народы Севера</a></h3><p>Система взаимодействия с коренными малочисленными народами Севера (КМНС) начала складываться в ЛУКОЙЛе с самого начала деятельности, поскольку первые предприятия, которые вошли в состав Группы, работали в регионе проживания КМНС (ХМАО-Югра).</p></div></div>
+        <div class="card"><img src="https://lukoil.ru/FileSystem/4/22161.jpg" alt="Внешние приоритеты социальной политики"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/Society/Externalsocialpolicypriorities">Внешние приоритеты социальной политики</a></h3><p>ЛУКОЙЛ проявляет высокий уровень социальной ответственности во всех регионах присутствия по всему миру.</p></div></div>
+        <div class="card"><img src="images/photo-report-2025-cover.png" alt="Обложка Отчёта об устойчивом развитии 2025"><div class="body"><h3><a href="https://lukoil.ru/Sustainability/SustainabilityReport">Отчет об устойчивом развитии Группы «ЛУКОЙЛ» за 2025 год</a></h3></div></div>
+      </div>
+    </div>
+    <aside class="toc" aria-label="Содержание на странице">
+      <strong>На странице</strong>
+      <ul>
+        <li><a href="#requirements">Требования к проектам</a></li>
+        <li><a href="#budget">Учтите при формировании бюджета</a></li>
+        <li><a href="#regions">Принять участие</a></li>
+        <li><a href="#history">Информация о проведённых конкурсах</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#news">Новости по конкурсу</a></li>
+        <li><a href="#awards">Награды</a></li>
+        <li><a href="#faq">Часто задаваемые вопросы</a></li>
+        <li><a href="#docs">Скачать</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+<div class="wrap" id="phone-wrap" hidden><div class="phone-box">
+  <img id="qr" alt="QR-код: откройте этот сайт на телефоне" width="120" height="120">
+  <div><strong>Откройте сайт на телефоне</strong><p>Наведите камеру телефона на QR-код.</p></div>
+</div></div>
+<footer class="footer"><div class="wrap">
+  <div><h4>Разделы</h4><ul>
+    <li><a href="https://lukoil.ru/Company">Компания</a></li>
+    <li><a href="https://lukoil.ru/Business">Бизнес</a></li>
+    <li><a href="https://lukoil.ru/InvestorAndShareholderCenter">Инвесторы</a></li>
+    <li><a href="https://lukoil.ru/PressCenter/Pressreleases">Пресс-центр</a></li>
+    <li><a href="https://lukoil.ru/Products">Продукция</a></li>
+    <li><a href="index.html#/sustainability">Устойчивое развитие</a></li>
+  </ul></div>
+  <div><h4>Информация</h4><ul>
+    <li><a href="https://lukoil.ru/Company/LegalInformation/PersonalDataProcessingPolicy">Политика обработки персональных данных</a></li>
+    <li><a href="https://lukoil.ru/Disclaimer">Заявление об ответственности</a></li>
+    <li><a href="https://lukoil.ru/FAQ">Часто задаваемые вопросы</a></li>
+    <li><a href="https://lukoil.ru/warning">Предупреждение о мошенниках</a></li>
+  </ul></div>
+  <div><h4>Присоединиться</h4><ul>
+    <li><a href="https://max.ru/lukoilofficial">Max</a></li>
+    <li><a href="https://t.me/lukoilofficial">Telegram</a></li>
+    <li><a href="http://vk.com/lukoil">VK</a></li>
+  </ul></div>
+  <div><p class="slogan">Всегда в движении</p><p>© 2026 ЛУКОЙЛ</p>
+    <p class="credit">Прототип разработан Григорием Ищенко</p></div>
+</div></footer>
+
+<div class="cookie" id="cookie" role="region" aria-label="Файлы cookie">
+  <p><span data-i18n="cookie">Настоящий сайт использует файлы cookie. Оставаясь на сайте, Вы даёте согласие на использование данной технологии.</span> <a href="https://lukoil.ru/CookiePolicy">Подробнее</a></p>
+  <button class="btn" type="button" id="cookie-ok" data-i18n="accept">Принять файлы cookie</button>
+</div>
+
+<div class="cookie" id="cookie" role="region" aria-label="Файлы cookie">
+  <p>Настоящий сайт использует файлы cookie. Оставаясь на сайте, Вы даёте согласие на использование данной технологии. <a href="https://lukoil.ru/CookiePolicy">Подробнее</a></p>
+  <button class="btn" type="button" id="cookie-ok">Принять файлы cookie</button>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('fs'); if(saved){root.classList.remove('fs-lg','fs-xl');root.classList.add(saved);}
+  document.querySelectorAll('[data-fs]').forEach(function(b){
+    b.addEventListener('click',function(){var c=b.getAttribute('data-fs');root.classList.remove('fs-lg','fs-xl');if(c)root.classList.add(c);localStorage.setItem('fs',c);});
+  });
+  var t=document.querySelector('.nav-toggle'),nav=document.getElementById('nav');
+  t.addEventListener('click',function(){var o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o);});
+  var ck=document.getElementById('cookie');
+  if(localStorage.getItem('cookies-ok')) ck.hidden=true;
+  document.getElementById('cookie-ok').addEventListener('click',function(){localStorage.setItem('cookies-ok','1');ck.hidden=true;});
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){
+    if(a.hostname!==location.hostname){a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',(a.textContent.trim()||'ссылка')+' (откроется на другом сайте)');}
+  });
+})();
+</script>
+<script>
+(function(){
+  var EN={global:'Global business',azs:'Filling stations',tenders:'Tenders',vacancies:'Vacancies',contacts:'Contacts',
+    company:'Company',business:'Business',investors:'Investors',press:'Press center',products:'Products',sustain:'Sustainability',
+    menu:'Menu',cookie:'This site uses cookies. By continuing to use it you agree to their use.',accept:'Accept cookies'};
+  var EN_PH={search:'Search'};
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      if(!el.dataset.ru) el.dataset.ru=el.textContent;
+      el.textContent = (l==='en' && EN[el.dataset.i18n]) ? EN[el.dataset.i18n] : el.dataset.ru;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      if(!el.dataset.ru) el.dataset.ru=el.placeholder;
+      el.placeholder = (l==='en') ? EN_PH[el.dataset.i18nPh||'search'] : el.dataset.ru;
+    });
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.lang===l ? 'true' : 'false');
+    });
+    document.querySelectorAll('.lang-note').forEach(function(n){ n.hidden = (l!=='en'); });
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){ setLang(b.dataset.lang); });
+  });
+  var saved='ru'; try{saved=localStorage.getItem('lang')||'ru';}catch(e){}
+  setLang(saved);
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('phone-wrap'), qr=document.getElementById('qr');
+  if(!wrap||!qr) return;
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    qr.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data='+encodeURIComponent(location.href);
+    wrap.hidden=false;
+  }
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  // индикатор прочитанного и сжатие шапки
+  var bar=document.createElement('div'); bar.className='progress'; bar.innerHTML='<span></span>';
+  document.body.appendChild(bar);
+  var fill=bar.firstChild;
+  var header=document.querySelector('.header');
+  var top=document.createElement('button');
+  top.type='button'; top.className='to-top'; top.setAttribute('aria-label','Наверх страницы');
+  top.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(top);
+  top.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||root.scrollTop;
+    var max=(root.scrollHeight-root.clientHeight)||1;
+    fill.style.width=Math.min(100,(y/max)*100)+'%';
+    if(header) header.classList.toggle('scrolled', y>40);
+    top.classList.toggle('show', y>600);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+  onScroll();
+  // появление блоков при прокрутке
+  var items=document.querySelectorAll('.card,.figure,.keyrow a,.box-list,.faq details,.infoblock,.hero');
+  items.forEach(function(el){ el.classList.add('reveal'); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nums=document.querySelectorAll('.figure .num[data-count]');
+  if(!nums.length||reduce||!('IntersectionObserver' in window)) return;
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+  function run(el){
+    var target=el.dataset.count, digits=parseInt(target.replace(/\D/g,''),10);
+    var suffix=target.replace(/[\d\s\u00a0]/g,'');
+    var t0=null, dur=1200;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
+      el.textContent=fmt(Math.round(digits*e))+suffix;
+      if(k<1) requestAnimationFrame(step); else el.textContent=target;
+    }
+    el.textContent=fmt(0)+suffix;
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ run(e.target); io.unobserve(e.target); } });
+  },{threshold:0.5});
+  nums.forEach(function(n){ io.observe(n); });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function mark(){
+    var cur=root.classList.contains('fs-xl')?'fs-xl':(root.classList.contains('fs-lg')?'fs-lg':'');
+    document.querySelectorAll('[data-fs]').forEach(function(b){
+      var on=(b.getAttribute('data-fs')===cur);
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  new MutationObserver(mark).observe(root,{attributes:true,attributeFilter:['class']});
+  mark();
+})();
+</script>
+</body>
+</html>
